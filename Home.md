@@ -1,4 +1,4 @@
-This is a small pong inspired tennis game I created based on a university project from my Digital System Engineering course. 
+This is a small pong inspired tennis game I created based on a university project from my Digital System Engineering course. The joypad buttons controls both left and right tennis paddles. The seven segment display, shows the score of each player from 0-9. 
 
 See code comments for details on game operation. 
 
