@@ -29,9 +29,9 @@ Block Diagram:
 ![image](https://user-images.githubusercontent.com/76194492/165983144-73debe03-c448-4f79-bd3b-4b249c0c3f74.png)
 Figure 1: Tennis themed “Pong” game block design. 
 
-Theory, Design and Implementation:
+Theory, Design, and Implementation:
 
-![image](https://user-images.githubusercontent.com/76194492/165983196-c016c16c-e6c8-4a2f-bdc2-f09593becdbb.png)
+![image](https://user-images.githubusercontent.com/76194492/165983539-a6e2bca5-0801-4ecb-9ac9-522801d1e281.png)
 Figure 2: Paddle Controller / *Paddle Algorithm (See paddle_controller.vhd and paddle algorithm.vhd for details)
 
 The Paddle Controller module (See Figure 2) receives button press inputs from the user and updates the horizontal paddle position based on a counter mechanism. This serves several purposes in the game, the most import being the paddle to ball interaction. Consequently, paddle position is relayed to the Ball Controller module which controls the point scoring mechanism in the game and will be elaborated in the Ball Controller description. The Paddle Controller also references Bitmap data stored in the ROM module pertaining to the tennis racket sprite to display on screen. Hence, based on the horizontal and vertical counter computed in the VGA sync module, this module indicates to the VGA controller module via a draw command when to display the tennis racket pixels on screen. Another function of this module is providing a mechanism to control paddle movement speed. This is accomplished by only periodically updating the position of the paddle through use a counter mechanism when the user presses a button. This limits the amount of movement from a maximum of every clock cycle to a multiple of clock cycles slowing the paddle movement speed.  This is done to increase or decrease the difficulty of the game. 
