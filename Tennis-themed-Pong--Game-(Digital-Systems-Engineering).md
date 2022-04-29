@@ -1,4 +1,4 @@
-This is a small "Pong" inspired tennis game I created based on a university project from my Digital System Engineering course. The joypad buttons controls both left and right tennis paddles. The seven segment display shows the score of each player from 0-9. 
+This is a small "Pong" inspired tennis game I created based on a university project from my Digital System Engineering course. The game is displayed at 640x480/60Hz through VGA. The joypad buttons controls both left and right tennis paddles. The seven segment display shows the score of each player from 0-9. 
 
 Designed and implemented using Xilinx Vivado w/ ModelSim using VHDL on a Diligent Basys3 development board (Artix7 FPGA). 
 
