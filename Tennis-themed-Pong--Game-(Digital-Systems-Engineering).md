@@ -16,6 +16,8 @@ https://youtu.be/wwBXQ-vbp3Y
 
 We take for granted that video games are pieces of software written to run on a variety of microprocessors found in home computers, game consoles or handheld devices. However, in the not-so-distant past, before the creation of the microprocessor, video games existed as purely discrete combinational circuits. This project hopes to recreate the experience these early video game designer may have experienced creating video game not with software, but with circuits. With the use of modern FPGA tools such as Xilinx Vivado and the Digilent Basys-3 FPGA development board featuring the Artix-7 FPGA chipset, this project will recreate the famous “Pong Game” first released in 1972 by the famous Atari Corporation. The original “Pong” game consisted of two paddles that players use to volley a ball back and forth across the screen. This Tennis themed take on “Pong”, will add a colorful tennis court background in addition to swapping out the rectangular paddles from some “bitmap” based tennis racket sprites. Furthermore, the score of the game will be displayed on a seven-segment-display as opposed to a counter at the top of the screen for simplicity sakes (See Figure 1). Through the creation of this game the topics of VGA implementation, FPGA I/O interfacing and practical experience implementing high performance signal generators on-chip with custom logics circuits will be explored. 
 
+***
+
 ## Specifications ##
 
 1) 640x480 resolution output through VGA.
@@ -24,11 +26,15 @@ We take for granted that video games are pieces of software written to run on a 
 4) One ball with horizontal and vertical movement.
 5) Score keeping mechanism. 
 
+***
+
 ## Block Diagram ##
 
 <img width="1591" alt="image" src="https://user-images.githubusercontent.com/76194492/165985842-dc74f3a9-1dd6-47e6-94f3-06dab5c7fb5f.png">
 
 Figure 1: Tennis themed “Pong” game block design. 
+
+***
 
 ## Theory, Design, and Implementation ##
 
@@ -77,8 +83,6 @@ The Pong Controller module (See Figure 6) uses a finite state machine to control
 Figure 7: VGA sync (See vga_sync.vhd for details)
 
 The VGA sync module (See Figure 7) serves several purposes. The first function it serves is to implement two primary counters that keep track of both the total horizontal and vertical pixel count. As per the VGA protocol the monitor outputs one pixel at a time at a rate of 2520000 pixels/second moving from left to right and from top to bottom across the screen. This requires a mechanism between the monitor and the game to “start a new row” and to “start a new screen”. The protocol standard states that the “start new row” command is communicated with a 96-clock LOW pulse (H-sync) and the “start new screen” is communicated with a 2-clock LOW pulse (V-sync). To output at 640x480 resolution as per the specification of the game, an 800x525 pixel dimension is required, where the reasons for this will be elaborated later. When displaying a new image on the monitor, the H-sync and V-sync are toggled LOW for 96-clocks and 2-clocks respectively indicating a new image is to be displayed on the monitor beginning at pixel location 0x0. Subsequently, after 800 horizontal pixels have been displayed from pixel location 0x0 to 0x799, there is a 96-clock blanking period (LOW pulse) indicating to output to the next row. The process repeats 525 row iterations, when the end of the screen is reached at pixel location 524x799. At this moment, the is a 2-clock blanking period indicating to reset to pixel location 0x0 and begin displaying the next screen image and the cycle repeats. It was mentioned above that the game features an 800x525 pixel dimension to display a 640x480 resolution image. These extra pixels provide the ability to adjust the 640x480 active viewing region in the 800x525 pixel area to accommodate monitor variations. There exist four offsets that can correct the horizontal and vertical position of the viewing region, known as the horizontal front porch, horizontal back porch, vertical front porch and vertical back porch. Therefore, the second function of the VGA Sync module is to provide two additional counters to track the horizontal and vertical pixel position in the active viewing region separate from the total horizontal and vertical syncing pixel counts, where the image content pertaining to the game are displayed. These offsets are additional LOW pulses added to the active region counter that delay or advance the start point of the active region both horizontally and vertically which help reposition the image being displayed on the screen (See Figure 8). It should be noted that these delays or advances must also take into consideration the 96-clock horizontal and 2-clock vertical blanking periods to maintain row and column synchronization. Furthermore, it is also these secondary counters than enable the tennis game to keep reference the position of the tennis ball, paddle, court, and field in the game.
-
-***
 
 ![image](https://user-images.githubusercontent.com/76194492/165984344-713707f6-ef8c-4125-832c-fefc0e034405.png)
 
