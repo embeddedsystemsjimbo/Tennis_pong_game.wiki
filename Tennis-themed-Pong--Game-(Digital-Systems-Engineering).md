@@ -26,7 +26,8 @@ We take for granted that video games are pieces of software written to run on a 
 
 ## Block Diagram ##
 
-![image](https://user-images.githubusercontent.com/76194492/165983144-73debe03-c448-4f79-bd3b-4b249c0c3f74.png)
+<img width="1591" alt="image" src="https://user-images.githubusercontent.com/76194492/165985842-dc74f3a9-1dd6-47e6-94f3-06dab5c7fb5f.png">
+
 Figure 1: Tennis themed “Pong” game block design. 
 
 ## Theory, Design, and Implementation ##
