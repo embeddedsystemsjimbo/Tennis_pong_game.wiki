@@ -2,9 +2,6 @@ This is a small "Pong" inspired tennis game I created based on a university proj
 
 Designed and implemented using Xilinx Vivado w/ ModelSim using VHDL on a Diligent Basys3 development board (Artix7 FPGA). 
 
-See code comments for details on game operation. 
-
-
 See a short video below: 
 
 https://youtu.be/wwBXQ-vbp3Y
